@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: newsflow_user
+      POSTGRES_PASSWORD: newsflow_password
+      POSTGRES_DB: newsflow_db
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - newsflow_net
+
+  n8n:
+    image: n8nio/n8n:latest
+    restart: always
+    ports:
+      - "5678:5678"
+    dns:                # <--- AJOUTE CES DEUX LIGNES
+      - 8.8.8.8
+      - 8.8.4.4
+    environment:
+      - DB_TYPE=postgresdb
+      # ... (le reste de ton code ne change pas)
+      - DB_POSTGRESDB_DATABASE=newsflow_db
+      - DB_POSTGRESDB_HOST=db
+      - DB_POSTGRESDB_PORT=5432
+      - DB_POSTGRESDB_USER=newsflow_user
+      - DB_POSTGRESDB_PASSWORD=newsflow_password
+    depends_on:
+      - db
+    networks:
+      - newsflow_net
+
+networks:
+  newsflow_net:
+    driver: bridge
+
+volumes:
+  db_data:

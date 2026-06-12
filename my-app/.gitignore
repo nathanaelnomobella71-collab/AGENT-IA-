@@ -1,0 +1,67 @@
+# ==========================================
+# GESTION DES DOSSIERS LOURDS & BINAIRES (NEXT.JS / MOBILE)
+# ==========================================
+**/node_modules/
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# ==========================================
+# BASES DE DONNÉES LOCALES & DOCKER (POSTGRESQL)
+# ==========================================
+postgres_data/
+pgdata/
+data/postgres/
+*.db
+*.sqlite
+
+# ==========================================
+# ENVIRONNEMENT & SÉCURITÉ (À NE JAMAIS COMMITER)
+# ==========================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+*.pem
+*.key
+
+# ==========================================
+# BUILDS, PRODUCTION & CACHE (NEXT.JS / REACT)
+# ==========================================
+**/.next/
+.next/
+out/
+build/
+dist/
+/.expo/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ==========================================
+# CONFIGURATIONS IDE & SYSTÈME
+# ==========================================
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw%
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# TESTS & TYPESCRIPT
+# ==========================================
+coverage/
+*.tsbuildinfo
+next-env.d.ts
